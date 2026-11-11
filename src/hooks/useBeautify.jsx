@@ -1,9 +1,8 @@
 import { useCompletion } from "@ai-sdk/react";
-import { useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/router";
 import { useRef, useState } from "react";
 import { toast } from "react-toastify";
-import { charLimit, queryKey } from "../constants";
+import { charLimit } from "../constants";
 import { useNoteContext } from "../contexts/NoteProvider";
 import { getStorage, setStorage } from "../lib/storage";
 import { deleteLocalNote, isNewNote } from "../lib/notes";
@@ -15,7 +14,6 @@ const {
 } = charLimit;
 
 export default function useBeautify({ _id, title, description, tag, updatedAt }) {
-  const client = useQueryClient();
   const router = useRouter();
   const { fetchApi } = useNoteContext();
   const [beautifyActive, setBeautifyActive] = useState(false);

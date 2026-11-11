@@ -109,10 +109,9 @@ export default function NoteProvider({ children, router }) {
           const timedOut = isTimeout(error);
           result = timedOut ? errors.timeout : errors.network;
 
-          // A GET can always try the next server. A mutation can only do so when the request never
-          // got through (connection refused, DNS failure, ...). After a timeout it may have been
-          // applied, and repeating it elsewhere could duplicate it.
-          if (isGet || !timedOut) continue;
+          // GET requests can safely try the next server. Mutations are not retried
+          // after network errors because the server may already have applied them.
+          if (isGet) continue;
           break;
         }
 

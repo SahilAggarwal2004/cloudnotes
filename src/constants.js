@@ -61,5 +61,5 @@ export const queryStaleTime = 2 * unitDurations.minute;
 
 export const timeouts = {
   get: 5 * unitDurations.second,
-  mutation: 10 * unitDurations.second,
+  mutation: 60 * unitDurations.second,
 };

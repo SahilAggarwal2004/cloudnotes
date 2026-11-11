@@ -1,15 +1,13 @@
-import { useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/router";
 import useStorage from "./useStorage";
 import { useNoteContext } from "../contexts/NoteProvider";
-import { defaults, queryKey } from "../constants";
+import { defaults } from "../constants";
 import { deleteLocalNote, isNewNote } from "../lib/notes";
 import { getStorage, setStorage } from "../lib/storage";
 
 const { description: defaultDescription, tag: defaultTag, title: defaultTitle, color: defaultColor } = defaults;
 
 export default function useUpsert({ _id, title, description, tag }) {
-  const client = useQueryClient();
   const router = useRouter();
   const { fetchApi, getTagColor, setProgress, setTagColor } = useNoteContext();
   const [rawUpsertState, setUpsertState, clearUpsertState] = useStorage(`upsert-${_id}`, { flag: false }, false);
